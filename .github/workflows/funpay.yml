@@ -1,0 +1,22 @@
+name: FunPay auto-confirm
+
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install FunPayAPI requests
+      - run: python github_bot.py
+        env:
+          GOLDEN_KEY: ${{ secrets.GOLDEN_KEY }}
+          USER_AGENT: ${{ secrets.USER_AGENT }}
+          SITE_URL: https://ghostx-store-production.up.railway.app
+          WEBHOOK_SECRET: e8c708477f8f5ca50479e9b2b4aae815f3ff7b529d7558ba35bce99244a2c62c
